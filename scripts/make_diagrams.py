@@ -47,7 +47,7 @@ def figure(name,title,boxes,edges,lanes=(),size=(1000,700),bpmn=False):
         c.setFillColor(HexColor('#111'))
         if label and shape=='gateway':
             text(x+bw/2-6,y+bh/2+6,'×',22)
-            for k,s in enumerate(label.split('\n')): text(x-5,y+bh+25+k*20,s,16)
+            for k,s in enumerate(label.split('\n')): text(x-105 if name=='bpmn_as_is' else x-5,y+bh+25+k*20,s,16)
         elif label:
             lines=[]
             for segment in label.split('\n'): lines.extend(textwrap.wrap(segment,width=max(9,int(bw/10))) or [''])
@@ -64,7 +64,11 @@ def figure(name,title,boxes,edges,lanes=(),size=(1000,700),bpmn=False):
         if label:
             p1,p2=points[0],points[1]
             mid=((p1[0]+p2[0])/2,(p1[1]+p2[1])/2)
-            text(mid[0]-len(label)*3.5,mid[1]-8,label,15)
+            lines=label.split('\n')
+            for k,part in enumerate(lines):
+                tw=pdfmetrics.stringWidth(part,'Diagram',15)
+                tx=mid[0]+10 if p1[0]==p2[0] else mid[0]-tw/2
+                text(tx,mid[1]-8-(len(lines)-1-k)*18,part,15)
     parts.append('</svg>'); (OUT/(name+'.svg')).write_text('\n'.join(parts))
     c.save()
     subprocess.run([BIN,'-png','-singlefile','-scale-to','1800',str(OUT/(name+'.pdf')),str(OUT/name)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -146,18 +150,18 @@ figure('er','Логическая модель данных',[
  ('rec','recommendation\nPK run_id, job_id\nFK run_id, job_id\nFK run_id, node_id\nstatus, start, end, reason',345,400,310,210,'box'),
  ('device','auxiliary_device\nPK run_id, id\nFK run_id\ncount, power_w, hours',35,65,280,150,'box')],
  [('run','node','1 : N',[(410,210),(410,255),(175,255),(175,290)]),('run','job','1 : N',[(585,210),(585,255),(820,255),(820,290)]),
-  ('run','device','1 : N',[(360,140),(315,140)]),('node','rec','1 : 0..N',[(315,420),(345,470)]),
-  ('job','rec','1 : 1',[(680,425),(655,500)])])
+  ('run','device','1 : N',[(360,140),(315,140)]),('node','rec','1 : 0..N',[(175,480),(175,550),(345,550)]),
+  ('job','rec','1 : 1',[(820,480),(820,650),(500,650),(500,610)])])
 
 figure('dfd','Схема информационных потоков (DFD уровня 0)',[
  ('operator','Специалист\nЗаявки и реестр',30,100,260,100,'box'),
  ('calc','0. Планировщик ресурсов\nПроверка → размещение\n→ расчёт энергии',370,260,300,150,'service'),
  ('db','D1 PostgreSQL\nВходные данные\nВерсии рекомендаций',350,510,330,120,'box'),
- ('result','Специалист\nРекомендации и причины\nРешение об утверждении',730,270,250,140,'box'),
+ ('result','Специалист\nРекомендации и причины\nРешение об утверждении',790,270,190,140,'box'),
  ('devices','Учебные характеристики\nмощности устройств',30,470,260,110,'box')],
  [('operator','calc','JSON: заявки, узлы',[(290,150),(520,150),(520,260)]),
- ('devices','calc','Вт, часы, количество',[(290,525),(315,525),(315,350),(370,350)]),
- ('calc','db','Сохранение версии',[(520,410),(520,510)]),('calc','result','План, энергия, причины',[(670,330),(730,330)])])
+ ('devices','calc','Характеристики',[(160,470),(160,350),(370,350)]),
+ ('calc','db','Сохранение версии',[(520,410),(520,510)]),('calc','result','План,\nэнергия,\nпричины',[(670,330),(790,330)])])
 
 figure('components','Компоненты программной системы',[
  ('input','JSON\nЗаявки, узлы, устройства',25,80,270,100,'box'),('core','core.py\nВалидация, планирование\nи расчёт энергии',365,80,280,130,'service'),

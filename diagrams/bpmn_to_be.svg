@@ -36,15 +36,15 @@
 <polyline points="245,215 245,400" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="340,450 390,450" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="490,450 560,450" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="518.0" y="442.0" font-family="Arial" font-size="15" fill="#111">Да</text>
+<text x="515.74951171875" y="442.0" font-family="Arial" font-size="15" fill="#111">Да</text>
 <polyline points="440,400 440,330 180,330 180,215" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="429.5" y="357.0" font-family="Arial" font-size="15" fill="#111">Нет</text>
+<text x="450.0" y="357.0" font-family="Arial" font-size="15" fill="#111">Нет</text>
 <polyline points="750,450 790,450" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="880,400 880,350 495,350 495,215" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="590,170 650,170" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="750,170 790,170" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="763.0" y="162.0" font-family="Arial" font-size="15" fill="#111">Да</text>
+<text x="760.74951171875" y="162.0" font-family="Arial" font-size="15" fill="#111">Да</text>
 <polyline points="700,120 700,105 245,105 245,120" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="668.5" y="104.5" font-family="Arial" font-size="15" fill="#111">Доработка</text>
+<text x="710.0" y="104.5" font-family="Arial" font-size="15" fill="#111">Доработка</text>
 <polyline points="880,215 880,260" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 </svg>

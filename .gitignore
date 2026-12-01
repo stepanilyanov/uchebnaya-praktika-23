@@ -13,3 +13,4 @@ scripts/build_report.py
 *.dump
 .public/
 evidence/git_history.txt
+.tools/

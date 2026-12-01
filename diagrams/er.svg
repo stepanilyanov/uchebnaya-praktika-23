@@ -31,13 +31,13 @@
 <text x="45" y="136" font-family="Arial" font-size="18" fill="#111">FK run_id</text>
 <text x="45" y="159" font-family="Arial" font-size="18" fill="#111">count, power_w, hours</text>
 <polyline points="410,210 410,255 175,255 175,290" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="392.5" y="224.5" font-family="Arial" font-size="15" fill="#111">1 : N</text>
+<text x="420.0" y="224.5" font-family="Arial" font-size="15" fill="#111">1 : N</text>
 <polyline points="585,210 585,255 820,255 820,290" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="567.5" y="224.5" font-family="Arial" font-size="15" fill="#111">1 : N</text>
+<text x="595.0" y="224.5" font-family="Arial" font-size="15" fill="#111">1 : N</text>
 <polyline points="360,140 315,140" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="320.0" y="132.0" font-family="Arial" font-size="15" fill="#111">1 : N</text>
-<polyline points="315,420 345,470" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="302.0" y="437.0" font-family="Arial" font-size="15" fill="#111">1 : 0..N</text>
-<polyline points="680,425 655,500" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="650.0" y="454.5" font-family="Arial" font-size="15" fill="#111">1 : 1</text>
+<text x="321.661376953125" y="132.0" font-family="Arial" font-size="15" fill="#111">1 : N</text>
+<polyline points="175,480 175,550 345,550" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="185.0" y="507.0" font-family="Arial" font-size="15" fill="#111">1 : 0..N</text>
+<polyline points="820,480 820,650 500,650 500,610" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="830.0" y="557.0" font-family="Arial" font-size="15" fill="#111">1 : 1</text>
 </svg>

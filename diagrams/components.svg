@@ -32,7 +32,7 @@
 <polyline points="505,210 505,310" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="505,410 505,520" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
 <polyline points="170,320 170,250 420,250 420,210" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="149.0" y="277.0" font-family="Arial" font-size="15" fill="#111">Запуск</text>
+<text x="180.0" y="277.0" font-family="Arial" font-size="15" fill="#111">Запуск</text>
 <polyline points="850,210 850,330" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="822.0" y="262.0" font-family="Arial" font-size="15" fill="#111">Проверки</text>
+<text x="860.0" y="262.0" font-family="Arial" font-size="15" fill="#111">Проверки</text>
 </svg>

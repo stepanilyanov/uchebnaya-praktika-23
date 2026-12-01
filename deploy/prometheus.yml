@@ -1,0 +1,5 @@
+# Проект интеграции; отдельный сервер Prometheus в учебной проверке не развёрнут.
+scrape_configs:
+  - job_name: planner
+    static_configs:
+      - targets: ['api1:8000', 'api2:8000']

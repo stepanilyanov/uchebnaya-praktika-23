@@ -1,0 +1,13 @@
+
+PLAY [Prepare local practice configuration] ************************************
+
+TASK [Create generated configuration directory] ********************************
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/bin/python3', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+ok: [localhost]
+
+TASK [Render load balancer configuration] **************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

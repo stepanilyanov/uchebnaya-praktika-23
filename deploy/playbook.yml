@@ -1,0 +1,18 @@
+- name: Prepare local practice configuration
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    output_dir: '{{ playbook_dir }}/generated'
+    app_port: 8000
+  tasks:
+    - name: Create generated configuration directory
+      ansible.builtin.file:
+        path: '{{ output_dir }}'
+        state: directory
+        mode: '0755'
+    - name: Render load balancer configuration
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: '{{ output_dir }}/nginx.conf'
+        mode: '0644'

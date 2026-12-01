@@ -1,0 +1,42 @@
+Collecting ansible-core
+  Using cached ansible_core-2.21.7-py3-none-any.whl.metadata (7.8 kB)
+Collecting psycopg[binary]
+  Using cached psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+Collecting typing-extensions>=4.6 (from psycopg[binary])
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting psycopg-binary==3.3.9 (from psycopg[binary])
+  Using cached psycopg_binary-3.3.9-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting jinja2>=3.1.0 (from ansible-core)
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting PyYAML>=5.1 (from ansible-core)
+  Using cached pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Collecting cryptography (from ansible-core)
+  Using cached cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl.metadata (4.4 kB)
+Collecting packaging (from ansible-core)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting resolvelib<2.0.0,>=0.8.0 (from ansible-core)
+  Using cached resolvelib-1.2.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting MarkupSafe>=2.0 (from jinja2>=3.1.0->ansible-core)
+  Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting cffi>=2.0.0 (from cryptography->ansible-core)
+  Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography->ansible-core)
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Using cached psycopg-3.3.9-py3-none-any.whl (219 kB)
+Using cached psycopg_binary-3.3.9-cp312-cp312-macosx_11_0_arm64.whl (4.1 MB)
+Using cached ansible_core-2.21.7-py3-none-any.whl (2.4 MB)
+Using cached resolvelib-1.2.1-py3-none-any.whl (18 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (12 kB)
+Using cached pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl (179 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl (3.9 MB)
+Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (184 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: typing-extensions, resolvelib, PyYAML, pycparser, psycopg-binary, packaging, MarkupSafe, psycopg, jinja2, cffi, cryptography, ansible-core
+
+Successfully installed MarkupSafe-3.0.4 PyYAML-6.0.4 ansible-core-2.21.7 cffi-2.1.1 cryptography-50.0.2 jinja2-3.1.6 packaging-26.4 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 resolvelib-1.2.1 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: <WORKSPACE>/.venv/bin/python -m pip install --upgrade pip

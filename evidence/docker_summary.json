@@ -1,0 +1,14 @@
+{
+  "docker": true,
+  "linux": "Linux/aarch64",
+  "unit_tests": 15,
+  "both_available": {
+    "api2": 3,
+    "api1": 3
+  },
+  "api1_stopped": {
+    "api2": 6
+  },
+  "recovery": true,
+  "matches_local": true
+}

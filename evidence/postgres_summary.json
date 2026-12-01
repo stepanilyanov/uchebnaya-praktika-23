@@ -1,0 +1,6 @@
+{
+  "version": "psql (PostgreSQL) 18.7 (Postgres.app)",
+  "restore_recommendations": 5,
+  "schema": "sql/schema.sql",
+  "isolated": true
+}

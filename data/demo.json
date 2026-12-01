@@ -1,0 +1,19 @@
+{
+  "horizon_minutes": 480,
+  "nodes": [
+    {"id":"srv-a","cpu":8,"ram_gb":16,"disk_gb":200,"idle_w":100,"peak_w":400,"enabled":true},
+    {"id":"srv-b","cpu":8,"ram_gb":16,"disk_gb":200,"idle_w":80,"peak_w":320,"enabled":true},
+    {"id":"srv-c","cpu":16,"ram_gb":32,"disk_gb":500,"idle_w":150,"peak_w":650,"enabled":true}
+  ],
+  "jobs": [
+    {"id":"job-01","cpu":6,"ram_gb":8,"disk_gb":40,"duration_minutes":120,"release_minutes":0,"deadline_minutes":240,"priority":1},
+    {"id":"job-02","cpu":8,"ram_gb":20,"disk_gb":100,"duration_minutes":180,"release_minutes":0,"deadline_minutes":360,"priority":1},
+    {"id":"job-03","cpu":4,"ram_gb":8,"disk_gb":50,"duration_minutes":90,"release_minutes":60,"deadline_minutes":300,"priority":2},
+    {"id":"job-04","cpu":12,"ram_gb":24,"disk_gb":120,"duration_minutes":120,"release_minutes":120,"deadline_minutes":480,"priority":2},
+    {"id":"job-05","cpu":32,"ram_gb":64,"disk_gb":100,"duration_minutes":60,"release_minutes":0,"deadline_minutes":480,"priority":3}
+  ],
+  "devices": [
+    {"id":"network","count":2,"power_w":25,"hours":8},
+    {"id":"storage","count":1,"power_w":120,"hours":8}
+  ]
+}

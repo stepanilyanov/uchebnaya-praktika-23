@@ -1,0 +1,205 @@
+$ /Applications/Docker.app/Contents/Resources/bin/docker version
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:50:07 2026
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.101.0 (247714)
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:25 2026
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 run --rm planner sh -c uname -s; uname -m; id; pwd; ls data
+ Container practice23-planner-run-053cc24af72e Creating 
+ Container practice23-planner-run-053cc24af72e Created 
+Linux
+aarch64
+uid=10001(planner) gid=10001(planner) groups=10001(planner)
+/app
+demo.json
+
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 run --rm planner
+ Container practice23-planner-run-b56702c4f87a Creating 
+ Container practice23-planner-run-b56702c4f87a Created 
+{"jobs": 5, "proposed": 4, "deferred": 1, "peak_group_w": 1540, "peak_energy_kwh": 12.32, "model_energy_kwh": 6.0475}
+job-01: proposed; srv-b; 0–120 мин
+job-02: proposed; srv-c; 0–180 мин
+job-03: proposed; srv-c; 60–150 мин
+job-04: proposed; srv-c; 180–300 мин
+job-05: no_capacity; None; None–None мин
+
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 run --rm planner python -m unittest discover -s tests -v
+ Container practice23-planner-run-be733f08cf9f Creating 
+ Container practice23-planner-run-be733f08cf9f Created 
+test_all_allocations_obey_constraints (test_planner.PlannerTests.test_all_allocations_obey_constraints) ... ok
+test_control_plan_and_energy (test_planner.PlannerTests.test_control_plan_and_energy) ... ok
+test_disabled_nodes_not_used_or_powered (test_planner.PlannerTests.test_disabled_nodes_not_used_or_powered) ... ok
+test_exact_deadline_accepted (test_planner.PlannerTests.test_exact_deadline_accepted) ... ok
+test_future_allocation_is_considered (test_planner.PlannerTests.test_future_allocation_is_considered) ... ok
+test_missing_duplicate_nonfinite_negative_and_boolean_rejected (test_planner.PlannerTests.test_missing_duplicate_nonfinite_negative_and_boolean_rejected) ... ok
+test_no_jobs_still_consumes_idle_power (test_planner.PlannerTests.test_no_jobs_still_consumes_idle_power) ... ok
+test_no_nodes (test_planner.PlannerTests.test_no_nodes) ... ok
+test_permutation_and_input_preservation (test_planner.PlannerTests.test_permutation_and_input_preservation) ... ok
+test_priority_precedes_identifier (test_planner.PlannerTests.test_priority_precedes_identifier) ... ok
+test_ram_and_disk_independently_block (test_planner.PlannerTests.test_ram_and_disk_independently_block) ... ok
+test_too_short_window_deferred (test_planner.PlannerTests.test_too_short_window_deferred) ... ok
+test_touching_intervals_are_allowed (test_planner.PlannerTests.test_touching_intervals_are_allowed) ... ok
+test_health_plan_and_metrics (test_planner.WebTests.test_health_plan_and_metrics) ... 127.0.0.1 - - [01/Dec/2026 20:59:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:59:57] "GET /plan HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:59:57] "GET /metrics HTTP/1.1" 200 -
+ok
+test_unknown_route (test_planner.WebTests.test_unknown_route) ... 127.0.0.1 - - [01/Dec/2026 20:59:58] code 404, message Not Found
+127.0.0.1 - - [01/Dec/2026 20:59:58] "GET /no-such-page HTTP/1.1" 404 -
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.078s
+
+OK
+
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 --profile web up -d api1 api2 nginx
+ Image nginx:1.28-alpine Pulling 
+ 40b38cc61f0e Pulling fs layer 0B
+ 3d2c901b120a Pulling fs layer 0B
+ d8ad8cd72600 Pulling fs layer 0B
+ 0190f85b6566 Pulling fs layer 0B
+ 0c9e85b345e6 Pulling fs layer 0B
+ 004928619bd7 Pulling fs layer 0B
+ 39ba19c6a1e3 Pulling fs layer 0B
+ 04e73639757d Pulling fs layer 0B
+ 40b38cc61f0e Downloading 1.049MB
+ 40b38cc61f0e Downloading 2.097MB
+ 40b38cc61f0e Downloading 2.097MB
+ 40b38cc61f0e Downloading 3.146MB
+ 40b38cc61f0e Downloading 4.194MB
+ 40b38cc61f0e Downloading 4.194MB
+ 40b38cc61f0e Downloading 5.243MB
+ 40b38cc61f0e Downloading 5.243MB
+ 40b38cc61f0e Downloading 6.291MB
+ 3d2c901b120a Download complete 0B
+ 40b38cc61f0e Downloading 6.291MB
+ 40b38cc61f0e Downloading 6.291MB
+ d8ad8cd72600 Downloading 1.049MB
+ d8ad8cd72600 Downloading 1.049MB
+ 40b38cc61f0e Downloading 7.34MB
+ d8ad8cd72600 Downloading 1.049MB
+ 40b38cc61f0e Downloading 7.34MB
+ 40b38cc61f0e Downloading 7.34MB
+ d8ad8cd72600 Downloading 2.097MB
+ 0c9e85b345e6 Download complete 0B
+ 40b38cc61f0e Downloading 8.389MB
+ d8ad8cd72600 Downloading 2.097MB
+ 40b38cc61f0e Downloading 8.389MB
+ d8ad8cd72600 Downloading 2.097MB
+ 40b38cc61f0e Downloading 9.437MB
+ d8ad8cd72600 Downloading 3.146MB
+ 40b38cc61f0e Downloading 9.437MB
+ d8ad8cd72600 Downloading 3.146MB
+ 40b38cc61f0e Downloading 9.437MB
+ d8ad8cd72600 Downloading 3.146MB
+ 40b38cc61f0e Downloading 10.49MB
+ d8ad8cd72600 Downloading 3.146MB
+ 40b38cc61f0e Downloading 10.49MB
+ d8ad8cd72600 Download complete 0B
+ d8ad8cd72600 Extracting 1B
+ 40b38cc61f0e Downloading 11.53MB
+ d8ad8cd72600 Pull complete 0B
+ 40b38cc61f0e Downloading 11.53MB
+ 40b38cc61f0e Downloading 11.53MB
+ 40b38cc61f0e Downloading 12.58MB
+ 004928619bd7 Download complete 0B
+ 40b38cc61f0e Downloading 12.58MB
+ 40b38cc61f0e Downloading 12.58MB
+ 40b38cc61f0e Downloading 13.63MB
+ 0190f85b6566 Downloading 1.049MB
+ 40b38cc61f0e Downloading 13.63MB
+ 0190f85b6566 Downloading 1.049MB
+ 40b38cc61f0e Downloading 14.68MB
+ 0190f85b6566 Download complete 0B
+ 0190f85b6566 Extracting 1B
+ 40b38cc61f0e Downloading 14.68MB
+ 0c9e85b345e6 Extracting 1B
+ 0190f85b6566 Pull complete 0B
+ 04e73639757d Download complete 0B
+ 40b38cc61f0e Downloading 15.73MB
+ 3d2c901b120a Pull complete 0B
+ 0c9e85b345e6 Pull complete 0B
+ 40b38cc61f0e Downloading 15.73MB
+ 40b38cc61f0e Downloading 15.73MB
+ 40b38cc61f0e Downloading 15.73MB
+ 40b38cc61f0e Downloading 16.78MB
+ 40b38cc61f0e Downloading 16.78MB
+ 39ba19c6a1e3 Download complete 0B
+ 004928619bd7 Pull complete 0B
+ 04e73639757d Pull complete 0B
+ 39ba19c6a1e3 Pull complete 0B
+ 40b38cc61f0e Downloading 16.78MB
+ 914200c2c889 Download complete 0B
+ 40b38cc61f0e Downloading 16.78MB
+ 40b38cc61f0e Downloading 17.83MB
+ 40b38cc61f0e Downloading 18.87MB
+ 40b38cc61f0e Downloading 18.87MB
+ 40b38cc61f0e Download complete 0B
+ 40b38cc61f0e Extracting 1B
+ 4f217a5abd74 Download complete 0B
+ 40b38cc61f0e Extracting 1B
+ 40b38cc61f0e Extracting 1B
+ 40b38cc61f0e Extracting 1B
+ 40b38cc61f0e Pull complete 0B
+ Image nginx:1.28-alpine Pulled 
+ Network practice23_default Creating 
+ Network practice23_default Created 
+ Container practice23-api1-1 Creating 
+ Container practice23-api2-1 Creating 
+ Container practice23-api2-1 Created 
+ Container practice23-api1-1 Created 
+ Container practice23-nginx-1 Creating 
+ Container practice23-nginx-1 Created 
+ Container practice23-api1-1 Starting 
+ Container practice23-api2-1 Starting 
+ Container practice23-api1-1 Started 
+ Container practice23-api2-1 Started 
+ Container practice23-nginx-1 Starting 
+ Container practice23-nginx-1 Started 
+
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+both_available {'api2': 3, 'api1': 3}
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 stop api1
+ Container practice23-api1-1 Stopping 
+ Container practice23-api1-1 Stopped 
+
+api1_stopped {'api2': 6}
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p practice23 start api1
+ Container practice23-api1-1 Starting 
+ Container practice23-api1-1 Started 
+
+recovery api1=True
+# TYPE planner_proposed gauge
+planner_proposed 4
+# TYPE planner_deferred gauge
+planner_deferred 1
+# TYPE planner_model_energy_kwh gauge
+planner_model_energy_kwh 6.0475
+
+PASS: Docker, Linux, tests, round-robin, failover, recovery, metrics

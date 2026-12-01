@@ -1,0 +1,25 @@
+test_all_allocations_obey_constraints (test_planner.PlannerTests.test_all_allocations_obey_constraints) ... ok
+test_control_plan_and_energy (test_planner.PlannerTests.test_control_plan_and_energy) ... ok
+test_disabled_nodes_not_used_or_powered (test_planner.PlannerTests.test_disabled_nodes_not_used_or_powered) ... ok
+test_exact_deadline_accepted (test_planner.PlannerTests.test_exact_deadline_accepted) ... ok
+test_future_allocation_is_considered (test_planner.PlannerTests.test_future_allocation_is_considered) ... ok
+test_missing_duplicate_nonfinite_negative_and_boolean_rejected (test_planner.PlannerTests.test_missing_duplicate_nonfinite_negative_and_boolean_rejected) ... ok
+test_no_jobs_still_consumes_idle_power (test_planner.PlannerTests.test_no_jobs_still_consumes_idle_power) ... ok
+test_no_nodes (test_planner.PlannerTests.test_no_nodes) ... ok
+test_permutation_and_input_preservation (test_planner.PlannerTests.test_permutation_and_input_preservation) ... ok
+test_priority_precedes_identifier (test_planner.PlannerTests.test_priority_precedes_identifier) ... ok
+test_ram_and_disk_independently_block (test_planner.PlannerTests.test_ram_and_disk_independently_block) ... ok
+test_too_short_window_deferred (test_planner.PlannerTests.test_too_short_window_deferred) ... ok
+test_touching_intervals_are_allowed (test_planner.PlannerTests.test_touching_intervals_are_allowed) ... ok
+test_health_plan_and_metrics (test_planner.WebTests.test_health_plan_and_metrics) ... 127.0.0.1 - - [01/Dec/2026 23:50:29] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 23:50:29] "GET /plan HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 23:50:29] "GET /metrics HTTP/1.1" 200 -
+ok
+test_unknown_route (test_planner.WebTests.test_unknown_route) ... 127.0.0.1 - - [01/Dec/2026 23:50:29] code 404, message Not Found
+127.0.0.1 - - [01/Dec/2026 23:50:29] "GET /no-such-page HTTP/1.1" 404 -
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.048s
+
+OK

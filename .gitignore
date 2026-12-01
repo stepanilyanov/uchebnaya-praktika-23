@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+.runtime/
+sources/
+report/rendered/
+report/*.pdf
+report/*.docx
+report/artifact.md
+scripts/build_report.py
+*.dump
+.public/
+evidence/git_history.txt

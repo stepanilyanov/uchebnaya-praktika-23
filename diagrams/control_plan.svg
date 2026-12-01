@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8" fill="none" stroke="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="25" y="34" font-family="Arial" font-size="23" fill="#111">Контрольный результат: 4 назначения, 1 отказ</text>
+<rect x="40" y="170" width="175" height="160" rx="1" fill="#ffffff" stroke="#222"/>
+<text x="50" y="195" font-family="Arial" font-size="18" fill="#111">job-01</text>
+<text x="50" y="218" font-family="Arial" font-size="18" fill="#111">srv-b</text>
+<text x="50" y="241" font-family="Arial" font-size="18" fill="#111">0–120 мин</text>
+<rect x="230" y="170" width="175" height="160" rx="1" fill="#ffffff" stroke="#222"/>
+<text x="240" y="195" font-family="Arial" font-size="18" fill="#111">job-02</text>
+<text x="240" y="218" font-family="Arial" font-size="18" fill="#111">srv-c</text>
+<text x="240" y="241" font-family="Arial" font-size="18" fill="#111">0–180 мин</text>
+<rect x="420" y="170" width="175" height="160" rx="1" fill="#ffffff" stroke="#222"/>
+<text x="430" y="195" font-family="Arial" font-size="18" fill="#111">job-03</text>
+<text x="430" y="218" font-family="Arial" font-size="18" fill="#111">srv-c</text>
+<text x="430" y="241" font-family="Arial" font-size="18" fill="#111">60–150 мин</text>
+<rect x="610" y="170" width="175" height="160" rx="1" fill="#ffffff" stroke="#222"/>
+<text x="620" y="195" font-family="Arial" font-size="18" fill="#111">job-04</text>
+<text x="620" y="218" font-family="Arial" font-size="18" fill="#111">srv-c</text>
+<text x="620" y="241" font-family="Arial" font-size="18" fill="#111">180–300 мин</text>
+<rect x="800" y="170" width="175" height="160" rx="1" fill="#ffffff" stroke="#222"/>
+<text x="810" y="195" font-family="Arial" font-size="18" fill="#111">job-05</text>
+<text x="810" y="218" font-family="Arial" font-size="18" fill="#111">Ресурсов</text>
+<text x="810" y="241" font-family="Arial" font-size="18" fill="#111">недостаточно</text>
+</svg>

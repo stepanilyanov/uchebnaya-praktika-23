@@ -1,0 +1,90 @@
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/initdb -D <WORKSPACE>/.runtime/pgdata -U practice --auth=trust --encoding=UTF8 --locale=C
+The files belonging to this database system will be owned by user "local_user".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory <WORKSPACE>/.runtime/pgdata ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Europe/Moscow
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /Applications/Postgres.app/Contents/Versions/latest/bin/pg_ctl -D '<WORKSPACE>/.runtime/pgdata' -l logfile start
+
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/pg_ctl -D <WORKSPACE>/.runtime/pgdata -l <WORKSPACE>/.runtime/postgres.log -o -k /private/tmp/practice23-pg -p 55423 -h '' start
+waiting for server to start.... done
+server started
+
+$ <TOOLS>/python3 -m resource_planner --dsn host=/private/tmp/practice23-pg port=55423 user=practice dbname=postgres
+{"jobs": 5, "proposed": 4, "deferred": 1, "peak_group_w": 1540, "peak_energy_kwh": 12.32, "model_energy_kwh": 6.0475}
+job-01: proposed; srv-b; 0–120 мин
+job-02: proposed; srv-c; 0–180 мин
+job-03: proposed; srv-c; 60–150 мин
+job-04: proposed; srv-c; 180–300 мин
+job-05: no_capacity; None; None–None мин
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/psql host=/private/tmp/practice23-pg port=55423 user=practice dbname=postgres -X -v ON_ERROR_STOP=1 -f sql/queries.sql
+ job_id | node_id |   status    | start_min | end_min 
+--------+---------+-------------+-----------+---------
+ job-01 | srv-b   | proposed    |         0 |     120
+ job-02 | srv-c   | proposed    |         0 |     180
+ job-03 | srv-c   | proposed    |        60 |     150
+ job-04 | srv-c   | proposed    |       180 |     300
+ job-05 |         | no_capacity |           |        
+(5 rows)
+
+   status    | count 
+-------------+-------
+ no_capacity |     1
+ proposed    |     4
+(2 rows)
+
+BEGIN
+UPDATE 1
+   id   | priority 
+--------+----------
+ job-01 |        3
+(1 row)
+
+ROLLBACK
+   id   | priority 
+--------+----------
+ job-01 |        1
+(1 row)
+
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/psql host=/private/tmp/practice23-pg port=55423 user=practice dbname=postgres -X -v ON_ERROR_STOP=1 -c SELECT count(*) AS orphan_count FROM recommendation r LEFT JOIN job j ON (r.run_id=j.run_id AND r.job_id=j.id) WHERE j.id IS NULL;
+ orphan_count 
+--------------
+            0
+(1 row)
+
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/pg_dump host=/private/tmp/practice23-pg port=55423 user=practice dbname=postgres -Fc -f <WORKSPACE>/.runtime/practice23.dump
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/createdb -h /private/tmp/practice23-pg -p 55423 -U practice practice23_restore
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/pg_restore -d host=/private/tmp/practice23-pg port=55423 user=practice dbname=practice23_restore <WORKSPACE>/.runtime/practice23.dump
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/psql host=/private/tmp/practice23-pg port=55423 user=practice dbname=practice23_restore -X -c SELECT count(*) AS restored_recommendations FROM recommendation;
+ restored_recommendations 
+--------------------------
+                        5
+(1 row)
+
+
+$ /Applications/Postgres.app/Contents/Versions/latest/bin/psql --version
+psql (PostgreSQL) 18.7 (Postgres.app)
+
